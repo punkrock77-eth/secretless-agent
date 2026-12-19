@@ -9,6 +9,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { loadConfig, missingForLive } from "./config.js";
 import { agentAct, agentTryStoreKey, connect, grantAgent, selfCall, setup, traction } from "./t3.js";
+import { providerById } from "./providers.js";
 
 const WASM_PATH =
   process.env.WASM_PATH ??
@@ -69,11 +70,27 @@ async function main(): Promise<void> {
       console.log(`Granted ${cfg.agentDid} -> ${session.contractName}:act`);
       break;
     }
+    case "seal": {
+      // Seal a provider key from the environment (e.g. OPENROUTER_API_KEY
+      // in .env) via the self-only store-key call. Value never printed.
+      const provider = process.argv[3] ?? "openrouter";
+      const envName = `${provider.toUpperCase()}_API_KEY`;
+      const apiKey = process.env[envName];
+      if (!apiKey) {
+        console.error(`${envName} is not set in .env — nothing sealed.`);
+        process.exit(1);
+      }
+      const session = await connect(cfg);
+      const result = await selfCall(cfg, session, "store-key", { provider, api_key: apiKey });
+      console.log(JSON.stringify(result, null, 2));
+      break;
+    }
     case "act": {
       const provider = process.argv[3] ?? "groq";
       const prompt = process.argv.slice(4).join(" ") || "Say hello in one sentence.";
+      const model = process.env.MODEL || providerById(provider)?.defaultModel;
       const session = await connect(cfg);
-      const result = await agentAct(cfg, session, provider, prompt);
+      const result = await agentAct(cfg, session, provider, prompt, model);
       console.log(JSON.stringify(result, null, 2));
       break;
     }
@@ -100,5 +117,10 @@ async function main(): Promise<void> {
 
 main().catch((err) => {
   console.error(err instanceof Error ? err.message : String(err));
+  const e = err as { status?: unknown; reason?: unknown; requestId?: unknown; code?: unknown };
+  if (e.status !== undefined) console.error(`status: ${String(e.status)}`);
+  if (e.reason !== undefined) console.error(`reason: ${String(e.reason)}`);
+  if (e.requestId !== undefined) console.error(`request_id: ${String(e.requestId)}`);
+  if (e.code !== undefined) console.error(`code: ${String(e.code)}`);
   process.exit(1);
 });

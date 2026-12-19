@@ -38,18 +38,27 @@ web server, the UI, or the logs.
 - Tenant DID: `did:t3n:d5391e6475b486706ebb4441322aca25eca5ec0a`
 - Boundary proven live: the agent calling `store-key` is refused with
   HTTP 403; `status` returns booleans only (no key material).
-- `npm run t3:analytics` reads the real activity log and usage:
-  uniqueUsers 1 so far, balance ~14,560 credits at last check
-  (19 Dec 2026; each session costs a few credits). No provider key is
-  sealed yet, so protected `act` actions are still 0 — that is the next
-  step, not a hidden gap.
+- **Live `act` verified 19 Dec 2026**: an OpenRouter key sealed via
+  self-only `store-key`, then the granted agent answered through it
+  (`nvidia/nemotron-3.5-lightning:free`, real answer + token counts,
+  `key_seen_by_agent: false`). One integration lesson, proven the hard
+  way: an org-owned agent needs BOTH the member delegation grant AND an
+  org egress entry (`setAgentEgress`) — without the egress entry the
+  node resolves deny-all outbound HTTP and `act` fails.
+- `npm run t3:analytics` reads the real activity log and usage. At last
+  export (19 Dec 2026): uniqueUsers 1, uniqueAgents 1, keysSealed 1,
+  totalActions 11, successfulActions 3 (the 8 failures were our own
+  egress/model debugging attempts, counted honestly), balance
+  ~12,985 credits. Traction is small and real — no fake DIDs, no loops.
+- Demo video (75s, live terminal output):
+  [docs/demo/secretless-agent-demo.mp4](docs/demo/secretless-agent-demo.mp4)
 
 ## Providers
 
 | Provider | Host | Default model |
 |---|---|---|
 | Groq | `api.groq.com` | `llama-3.3-70b-versatile` |
-| OpenRouter | `openrouter.ai` | `openai/gpt-4o-mini` |
+| OpenRouter | `openrouter.ai` | `nvidia/nemotron-3.5-lightning:free` |
 | OpenAI | `api.openai.com` | `gpt-4o-mini` |
 
 Adding a provider means adding it to `contract/src/logic.rs` and
@@ -108,7 +117,15 @@ npm run contract:build
 # 3. Register contract, create map/org/agent, fund agent, grant `act`
 npm run t3:setup       # prints ORG_DID / AGENT_DID / AGENT_API_KEY / CONTRACT_ID for .env
 
-# 4. Run the app live, seal a provider key in the UI, ask a question
+# 4. Seal a provider key (self-only; value read from .env, never printed),
+#    then ask a question through the granted agent
+#    (put OPENROUTER_API_KEY=... in .env first)
+npm run t3:seal -- openrouter
+npm run t3:status
+npm run t3:act -- openrouter "Explain in one sentence: an AI agent that can use an API key without ever seeing it."
+npm run t3:try-store-key   # boundary proof: agent store-key -> HTTP 403
+
+# Or run the web UI live and seal/ask there
 npm run dev
 
 # Traction proof at any time:

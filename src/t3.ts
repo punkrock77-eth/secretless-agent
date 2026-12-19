@@ -6,6 +6,7 @@
  * against @terminal3/t3n-sdk 5.49.0 type definitions.
  */
 import {
+  SessionOrgDataClient,
   T3nClient,
   TenantClient,
   createEthAuthInput,
@@ -135,6 +136,7 @@ export async function agentTryStoreKey(cfg: Config, session: Session): Promise<s
  */
 export async function grantAgent(cfg: Config, session: Session): Promise<void> {
   if (!cfg.agentDid) throw new Error("AGENT_DID is not set (run npm run t3:setup)");
+  if (!cfg.orgDid) throw new Error("ORG_DID is not set (run npm run t3:setup)");
   await session.client.updateMemberDelegation(
     fanOutGrant<BoundGrant>(
       {
@@ -146,6 +148,18 @@ export async function grantAgent(cfg: Config, session: Session): Promise<void> {
       ["act"],
     ),
   );
+  // An org-owned agent ALSO needs an org egress entry: without it the node
+  // resolves deny-all outbound HTTP for the contract, whatever the member
+  // delegation says (proven live 19 Dec: act failed HTTP 400 until this
+  // was set). Egress only — it confers no data authority.
+  const orgData = new SessionOrgDataClient(session.client, getNodeUrl());
+  await orgData.setAgentEgress({
+    orgDid: cfg.orgDid,
+    agentDid: cfg.agentDid,
+    contractId: session.contractName,
+    allowedHosts: ALLOWED_HOSTS,
+    functions: ["act"],
+  });
 }
 
 export interface SetupResult {

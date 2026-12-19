@@ -40,8 +40,16 @@ Live since 19 Dec 2026 (key claimed by the owner, stored only in `.env`):
       actions 0 until a provider key is sealed) and balance
       (~14,560 credits, 19 Dec 2026).
 
-Still blocked on: **one free provider API key** (Groq) to seal for the
-first live `act`. Never paste it into chat or a repo; seal via the UI.
+Live `act` verified 19 Dec 2026 (OpenRouter free key sealed self-only;
+agent answered via `nvidia/nemotron-3.5-lightning:free`,
+`key_seen_by_agent: false`; agent `store-key` refused HTTP 403 again).
+Analytics at last export: uniqueUsers 1, keysSealed 1, totalActions 11,
+successfulActions 3, balance ~12,985 credits. Demo video recorded
+(`docs/demo/secretless-agent-demo.mp4`, 75s). Remaining: visibility
+posts (X tagging @terminal3io, developer Telegram) and DoraHacks
+submission before 24 Dec 22:59 WIB — see SUBMISSION.md.
+Integration lesson: org-owned agents need both the member delegation
+grant and an org egress entry (`setAgentEgress`), or egress is deny-all.
 
 ## Remaining steps to a live testnet demo (in order)
 
@@ -126,10 +134,10 @@ and must be labelled as such if it ever appears on camera.
 
 ## Submission checklist
 
-- [ ] Live testnet flow verified end to end (seal → grant → act → audit)
-- [ ] Public GitHub repo, README complete, no secrets in history
-- [ ] Demo video recorded, uploaded, link works logged-out
-- [ ] Traction proof exported (`npm run t3:analytics`) + dashboard screenshot
+- [x] Live testnet flow verified end to end (seal → grant → act → audit)
+- [x] Public GitHub repo, README complete, no secrets in history
+- [x] Demo video recorded (75s, in repo docs/demo/); verify link logged-out after push
+- [x] Traction proof exported (`npm run t3:analytics`, numbers in README/SUBMISSION.md)
 - [ ] Visibility: X post tagging @terminal3io, Telegram post, follow done
 - [ ] DoraHacks submission form filled before **24 Dec 22:59 WIB**
       (submit on 23 Dec at the latest — do not race the deadline)

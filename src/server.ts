@@ -14,7 +14,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { loadConfig, isLive, missingForLive } from "./config.js";
-import { PROVIDERS } from "./providers.js";
+import { PROVIDERS, providerById } from "./providers.js";
 import { MockEnclave } from "./mock.js";
 import { agentAct, connect, selfCall, traction, type Session } from "./t3.js";
 
@@ -99,7 +99,7 @@ const server = createServer(async (req, res) => {
       const body = await readBody(req);
       const provider = String(body.provider ?? "groq");
       const prompt = String(body.prompt ?? "");
-      const model = body.model ? String(body.model) : undefined;
+      const model = body.model ? String(body.model) : providerById(provider)?.defaultModel;
       if (!isLive(cfg)) return json(res, 200, mock.act(provider, prompt));
       const s = await liveSession();
       if (cfg.agentApiKey) return json(res, 200, await agentAct(cfg, s, provider, prompt, model));

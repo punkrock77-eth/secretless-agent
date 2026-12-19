@@ -28,7 +28,10 @@ export const PROVIDERS: Provider[] = [
     label: "OpenRouter",
     host: "openrouter.ai",
     path: "/api/v1/chat/completions",
-    defaultModel: "openai/gpt-4o-mini",
+    // Free-tier model so a fresh OpenRouter key works with zero balance.
+    // Sent explicitly on every act; the deployed contract's own default
+    // only applies to direct invokes that omit `model`.
+    defaultModel: "nvidia/nemotron-3.5-lightning:free",
     keyUrl: "https://openrouter.ai/keys",
   },
   {
