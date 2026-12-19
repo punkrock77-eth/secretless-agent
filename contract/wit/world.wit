@@ -1,0 +1,35 @@
+// Host packages vendored from Terminal-3/trinity release testnet-v1.0.12
+// (host:interfaces@2.4.0, host:tenant@2.0.0), as in agent-vault-starter.
+// Re-vendor them from the release you deploy to if it changes.
+package z:secretless-agent@0.1.0;
+
+// Unlike the vault starter, this contract imports `http`: its whole job is
+// to call an allowlisted provider API with a sealed key. Egress is still
+// gated by the calling user's grant (`allowed_hosts`), not by this file.
+world secretless-agent {
+  import host:tenant/tenant-context@2.0.0;
+  import host:interfaces/logging@2.4.0;
+  import host:interfaces/kv-store@2.4.0;
+  import host:interfaces/http@2.4.0;
+
+  export contracts;
+}
+
+interface contracts {
+  record generic-input {
+    input:        option<list<u8>>,
+    user-profile: option<list<u8>>,
+    context:      option<list<u8>>,
+  }
+
+  // The user seals their own provider API key. Refused on a delegated call,
+  // so an agent can never plant or replace a key.
+  store-key:  func(req: generic-input) -> result<list<u8>, string>;
+  // Ask the provider a question using the subject user's sealed key. The
+  // key is read and used inside the enclave; only the answer comes back.
+  act:        func(req: generic-input) -> result<list<u8>, string>;
+  // Which providers the subject user has a sealed key for. Booleans only.
+  status:     func(req: generic-input) -> result<list<u8>, string>;
+  // The user deletes their own sealed key. Refused on a delegated call.
+  forget-key: func(req: generic-input) -> result<list<u8>, string>;
+}

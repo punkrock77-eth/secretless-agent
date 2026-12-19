@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secretless Agent — your agent uses your API keys without ever seeing them</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>Secretless Agent</h1>
+  <p class="tagline">Your AI agent uses your API keys <strong>without ever seeing them</strong>.</p>
+  <p id="mode" class="mode">Checking mode…</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Seal your key</h2>
+    <p>Your key goes into a Terminal 3 TEE enclave, keyed to your DID. The agent, this page, and the server never see it again. Only the contract can use it, only for the provider you chose.</p>
+    <label>Provider
+      <select id="provider"></select>
+    </label>
+    <label>API key
+      <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your key — it is sealed, not stored here">
+    </label>
+    <div class="row">
+      <button id="storeBtn">Seal key in the enclave</button>
+      <button id="forgetBtn" class="ghost">Forget key</button>
+    </div>
+    <p id="keyStatus" class="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>2. Let the agent act</h2>
+    <p>The agent asks a question. The contract reads your sealed key inside the enclave, calls the provider, and returns only the answer. Every action is audited and metered in T3 credits.</p>
+    <label>Prompt
+      <textarea id="prompt" rows="3">In one sentence, why should an AI agent never hold my API key?</textarea>
+    </label>
+    <button id="actBtn">Ask through the enclave</button>
+    <div id="answer" class="answer" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Traction</h2>
+    <div id="traction" class="traction">Loading…</div>
+    <h3>Audit log</h3>
+    <ul id="audit" class="audit"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Built on the Terminal 3 Agent Developer Kit (T3N). Contract, grants and audit trail are on testnet in live mode.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

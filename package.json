@@ -1,0 +1,29 @@
+{
+  "name": "secretless-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An AI agent that uses your API keys without ever seeing them, built on the Terminal 3 Agent Developer Kit.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "t3:setup": "tsx src/cli.ts setup",
+    "t3:grant": "tsx src/cli.ts grant",
+    "t3:act": "tsx src/cli.ts act",
+    "t3:analytics": "tsx src/cli.ts analytics",
+    "contract:test": "cargo test --manifest-path contract/Cargo.toml",
+    "contract:build": "cargo build --manifest-path contract/Cargo.toml --target wasm32-wasip2 --release"
+  },
+  "dependencies": {
+    "@terminal3/t3n-sdk": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+Secretless Agent
+Copyright 2026 punkrock77
+
+The TEE contract in contract/ is adapted from Terminal 3's agent-vault-starter
+(https://github.com/Terminal-3/agent-vault-starter), Apache-2.0.
+Agent Vault Starter, Copyright 2026 Terminal 3.
+Host interface WIT packages in contract/wit/deps/ are vendored from the
+Terminal 3 Trinity release testnet-v1.0.12, as in the starter.
