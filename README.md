@@ -38,7 +38,7 @@ web server, the UI, or the logs.
 ## Live on T3N testnet (verified 19 Dec 2026)
 
 - Contract: `z:d5391e6475b486706ebb4441322aca25eca5ec0a:secretless`,
-  contract id **1321**, private `keys` map with contract-only ACL.
+  contract id **1444** (v0.1.1, re-registered 25 Dec 2026; v0.1.0 was id 1321), private `keys` map with contract-only ACL.
 - Organisation DID: `did:t3n:fcda2fdedabada74819834a50b876708305bb923`
 - Agent DID: `did:t3n:fdb5a245f05f150be4f2956410585e7e8b2a6f77`
   (funded 300 credits, granted only `act` + the three provider hosts)
@@ -53,12 +53,42 @@ web server, the UI, or the logs.
   org egress entry (`setAgentEgress`) — without the egress entry the
   node resolves deny-all outbound HTTP and `act` fails.
 - `npm run t3:analytics` reads the real activity log and usage. At last
-  export (19 Dec 2026): uniqueUsers 1, uniqueAgents 1, keysSealed 1,
-  totalActions 11, successfulActions 3 (the 8 failures were our own
-  egress/model debugging attempts, counted honestly), balance
-  ~12,985 credits. Traction is small and real — no fake DIDs, no loops.
+  export (25 Dec 2026 evening): uniqueUsers 1, uniqueAgents 1,
+  keysSealed 1, totalActions 44, successfulActions 11 (failures include
+  our own egress, free-model and credit debugging, counted honestly),
+  org balance ~7,710 testnet credits. Traction is small and real — no
+  fake DIDs, no loops.
 - Demo video (75s, live terminal output):
   [docs/demo/secretless-agent-demo.mp4](docs/demo/secretless-agent-demo.mp4)
+
+## Hubal scan on the sealed-key path (25 Dec 2026)
+
+`npm run hubal` runs a real agent task end to end: it reads 50 live
+Polymarket + 50 live Kalshi markets from public APIs (read-only, no
+orders), picks the favourites in the 79-97% implied-probability band,
+and sends only venues and prices to the granted agent, which reviews
+them through the sealed OpenRouter key (`key_seen_by_agent: false`).
+Market titles never leave the local machine. Full transcript:
+[docs/hubal-trial-2026-12-25.txt](docs/hubal-trial-2026-12-25.txt).
+
+Two integration lessons from that run, both proven live:
+
+- The contract's `max_tokens` was 512; the default free model spends
+  400-1500 tokens reasoning before answering, so open-ended prompts
+  failed inside the enclave. Raised to 2048 and re-registered as
+  contract v0.1.1 (id 1444); the sealed key survived in the same
+  private map, and `store-key` from the agent is still refused (403).
+- Agent credits drain per `act` call. `npm run t3:fund -- 2000` tops
+  the agent up from the org testnet balance when
+  `insufficient_credit` appears.
+
+Hubal itself (calibration backtests, honest limits):
+https://github.com/punkrock77-eth/hubal-agent — the band is a
+calibration check, not a proven edge, and the scan list is not a
+trading signal.
+
+**Try it yourself:** [docs/TRIAL.md](docs/TRIAL.md) — scan-only with no
+key at all, demo mode, or live testnet with your own free-tier key.
 
 ## Providers
 

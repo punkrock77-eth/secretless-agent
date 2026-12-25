@@ -1,0 +1,25 @@
+Hubal scan on the sealed-key path - live run, 25 Dec 2026 (WIB evening)
+Command: npm run hubal
+
+Hubal scan: 50 Polymarket + 50 Kalshi live markets (public APIs, read-only, no orders)
+  [polymarket] favourite NO 89.5% | Will Jean-Luc Mélenchon win the 2027 French presidential election?
+  [polymarket] favourite NO 92.3% | Will John McEntee win the 2028 Republican presidential nomination?
+  [polymarket] favourite NO 95.7% | Russia military action against an EU country by December 31, 2026?
+  [polymarket] favourite NO 95.7% | Will the U.S. invade Cuba in 2026?
+  [polymarket] favourite NO 96.1% | Will Bitcoin dip to $40,000 by December 31, 2026?
+  (first act attempt failed - free model flaky - retrying once)
+
+Sealed-key review via Terminal 3 act (agent never saw the key):
+{
+  "answer": "The 79–97% band shows implied market probabilities. A 97% \"NO\" carries ~3% failure risk; one loss can erase 30+ wins because the single loss’s cost disproportionately outweighs cumulative small wins, illustrating risk of ruin. Without a proven edge, this list isn’t a signal—market odds ≠ edge, and edge (expected profit > 0) requires validated strategy, not just observed probabilities.",
+  "usage": {
+    "completion_tokens": 1534,
+    "prompt_tokens": 153
+  },
+  "key_seen_by_agent": false,
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "provider": "openrouter"
+}
+
+Boundary, same evening: npm run t3:try-store-key -> store-key refused, HTTP 403
+Analytics after the run: uniqueUsers 1, uniqueAgents 1, keysSealed 1, totalActions 44, successfulActions 11 (failures include free-model and credit debugging this evening, counted as-is), org balance ~7,710 testnet credits.
