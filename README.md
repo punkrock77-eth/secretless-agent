@@ -2,6 +2,13 @@
 
 **Your AI agent uses your API keys without ever seeing them.**
 
+> **Outcome (honest):** built and verified live on T3N testnet, but
+> **not submitted** to the Terminal 3 Build+Scale grant. DoraHacks'
+> 3-BUIDL limit for new builders was already filled by earlier entries,
+> no exception was granted, and the 24 Dec 2026 deadline passed with
+> this repo unsubmitted. The code and testnet proof below are real;
+> there is no BUIDL, ranking, or prize claim attached to them.
+
 Every agent framework today asks you to paste your OpenAI / Groq / OpenRouter
 key into a `.env` file the agent process can read. One prompt injection, one
 leaked log, one compromised tool — and your key is gone.
@@ -93,7 +100,10 @@ Browser UI ──► Node server ──► T3N testnet
 
 ## Run it
 
-Demo mode (no key needed):
+Demo mode (no key needed). Note the order of proof: the web UI's first
+screen asks you to paste a provider key, so judge the claim from the
+demo video and the live testnet evidence above first — only seal a key
+(free-tier, low balance) after that, and never a production key:
 
 ```bash
 npm install
