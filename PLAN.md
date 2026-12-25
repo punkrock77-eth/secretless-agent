@@ -1,11 +1,18 @@
-# Secretless Agent — plan to submission
+# Secretless Agent — plan to submission (closed unsubmitted)
 
 Hackathon: **Terminal 3 Build+Scale Agent Micro Grant** (DoraHacks)
-Deadline: **24 Dec 2026, 22:59 WIB**. Submit = public GitHub repo + demo video.
-Judging: **traction 80%** (T3 credits consumed across unique DIDs + analytics
-proof) / **visibility 20%** (social content tagging @terminal3io, developer
-Telegram, follow on X). Top 2 builders share the $1,800 pool; 236 hackers
-registered as of 19 Dec. Registration is done (builder punkrock77).
+Deadline was **24 Dec 2026, 22:59 WIB**. Submit would have been public
+GitHub repo + demo video. Judging was **traction 80%** (T3 credits
+consumed across unique DIDs + analytics proof) / **visibility 20%**
+(social content tagging @terminal3io, developer Telegram, follow on X).
+Top 2 builders were to share the $1,800 pool; 236 hackers registered as
+of 19 Dec. Registration was done (builder punkrock77).
+
+**Outcome:** never submitted. DoraHacks' 3-BUIDL limit for new builders
+was already filled by earlier entries, no exception was granted, and
+the deadline passed. Everything below is the historical plan and the
+real testnet work it produced — read future-tense steps as what was
+intended at the time, not as pending work.
 
 ## Status (19 Dec)
 
@@ -45,9 +52,10 @@ agent answered via `nvidia/nemotron-3.5-lightning:free`,
 `key_seen_by_agent: false`; agent `store-key` refused HTTP 403 again).
 Analytics at last export: uniqueUsers 1, keysSealed 1, totalActions 11,
 successfulActions 3, balance ~12,985 credits. Demo video recorded
-(`docs/demo/secretless-agent-demo.mp4`, 75s). Remaining: visibility
-posts (X tagging @terminal3io, developer Telegram) and DoraHacks
-submission before 24 Dec 22:59 WIB — see SUBMISSION.md.
+(`docs/demo/secretless-agent-demo.mp4`, 75s). What remained at the time
+— visibility posts (X tagging @terminal3io, developer Telegram) and the
+DoraHacks submission — never happened: the 3-BUIDL limit blocked the
+submission and the 24 Dec 22:59 WIB deadline passed (see SUBMISSION.md).
 Integration lesson: org-owned agents need both the member delegation
 grant and an org egress entry (`setAgentEgress`), or egress is deny-all.
 
@@ -138,6 +146,7 @@ and must be labelled as such if it ever appears on camera.
 - [x] Public GitHub repo, README complete, no secrets in history
 - [x] Demo video recorded (75s, in repo docs/demo/); verify link logged-out after push
 - [x] Traction proof exported (`npm run t3:analytics`, numbers in README/SUBMISSION.md)
-- [ ] Visibility: X post tagging @terminal3io, Telegram post, follow done
-- [ ] DoraHacks submission form filled before **24 Dec 22:59 WIB**
-      (submit on 23 Dec at the latest — do not race the deadline)
+- [ ] Visibility: X post tagging @terminal3io, Telegram post, follow —
+      not done as grant entries
+- [ ] DoraHacks submission — **never submitted**: 3-BUIDL limit, no
+      exception granted, deadline **24 Dec 22:59 WIB** passed

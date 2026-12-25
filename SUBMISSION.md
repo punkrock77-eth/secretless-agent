@@ -1,14 +1,19 @@
-# Terminal 3 Build+Scale — BUIDL submission text
+# Terminal 3 Build+Scale — BUIDL submission text (never submitted)
 
 Hackathon: Terminal 3 Build+Scale Agent Micro Grant (DoraHacks)
-Deadline: 24 Dec 2026, 22:59 WIB. Builder: punkrock77 (solo).
+Deadline was 24 Dec 2026, 22:59 WIB. Builder: punkrock77 (solo).
 Contact: Telegram @Pachinko88 (primary), Discord punkrock77.eth (backup).
+
+**Outcome:** this text was prepared but never submitted. DoraHacks'
+3-BUIDL limit for new builders was already filled, no exception was
+granted, and the deadline passed on 24 Dec 2026. It is kept as a record
+of what was built and verified on testnet — not as a live entry.
 
 ## Title
 
 Secretless Agent — your AI agent uses your API keys without ever seeing them
 
-## Description (paste as-is)
+## Description (as prepared, unsubmitted)
 
 Every agent framework today asks you to paste your OpenAI / Groq /
 OpenRouter key into a .env file the agent process can read. One prompt
@@ -64,18 +69,22 @@ builders already are, traction panel public.
 - Demo video (75s, live terminal output):
   https://github.com/punkrock77-eth/secretless-agent/blob/main/docs/demo/secretless-agent-demo.mp4
 
-## Visibility plan (20%)
+## Visibility plan (20%) — planned, not carried out for this grant
+
+These steps were planned while submission still looked possible; they
+were not done as grant entries and no visibility score was earned:
 
 - Follow @terminal3io on X; post a build thread tagging @terminal3io:
   the problem (agents holding keys), the 75-second demo, the audit log,
-  the traction numbers. Pin it; quote-post updates as users onboard.
+  the traction numbers.
 - Join the Terminal 3 developer Telegram (@terminal3developer) and post
   the build there with a feedback ask, including the egress-entry lesson.
 - Short post on the pattern — "sealed keys + scoped grants + audit" — as
   a reusable ADK recipe, linking the repo.
 
-## Form notes
+## Form notes (historical)
 
 - Team: solo, punkrock77. Looking for teammates: No.
-- No KYC, no wallet address, nothing paid at submission.
-- Submit by 23 Dec at the latest; deadline 24 Dec 2026 22:59 WIB.
+- No KYC, no wallet address, nothing was paid.
+- The intended submit-by date (23 Dec, ahead of the 24 Dec 2026
+  22:59 WIB deadline) passed without submission for the reason above.
