@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Secretless Agent: seal your API key in a Terminal 3 TEE enclave so your AI agent can use it without ever seeing it. Testnet build, verified live 19 Dec 2026; not submitted to the Terminal 3 grant (3-BUIDL limit).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Secretless Agent — your agent uses your API keys without ever seeing them">
+<meta property="og:description" content="Sealed keys, scoped grants, audited actions on Terminal 3 (T3N) confidential compute. Testnet proof in the repo; demo mode needs no key.">
+<meta name="twitter:card" content="summary">
 <title>Secretless Agent — your agent uses your API keys without ever seeing them</title>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -17,6 +22,7 @@
   <section class="card">
     <h2>1. Seal your key</h2>
     <p>Your key goes into a Terminal 3 TEE enclave, keyed to your DID. The agent, this page, and the server never see it again. Only the contract can use it, only for the provider you chose.</p>
+    <p><strong>Before you paste anything:</strong> check the proof first — the demo video and live testnet evidence are in the repo README. Demo mode needs no key at all. If you do seal one, use a free-tier key with a low balance, never a production key.</p>
     <label>Provider
       <select id="provider"></select>
     </label>
