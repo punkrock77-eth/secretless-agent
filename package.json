@@ -19,7 +19,9 @@
     "t3:act": "tsx src/cli.ts act",
     "t3:analytics": "tsx src/cli.ts analytics",
     "contract:test": "cargo test --manifest-path contract/Cargo.toml",
-    "contract:build": "cargo build --manifest-path contract/Cargo.toml --target wasm32-wasip2 --release"
+    "contract:build": "cargo build --manifest-path contract/Cargo.toml --target wasm32-wasip2 --release",
+    "hubal": "tsx src/cli.ts hubal",
+    "t3:fund": "tsx src/cli.ts fund"
   },
   "dependencies": {
     "@terminal3/t3n-sdk": "latest"

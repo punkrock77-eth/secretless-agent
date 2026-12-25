@@ -97,3 +97,18 @@ test("credit summary sums only our contract's invocation charges", () => {
   assert.equal(summary.invocationCharges, "2");
   assert.equal(summary.balanceAvailable, "19");
 });
+
+import { bandFavourites, buildHubalPrompt } from "../src/hubal.js";
+
+test("hubal band picks only 79-97% favourites, most liquid first", () => {
+  const picks = bandFavourites([
+    { venue: "polymarket", title: "A", favourite: 0.85, side: "YES", liquidity: 10 },
+    { venue: "kalshi", title: "B", favourite: 0.5, side: "YES", liquidity: 999 },
+    { venue: "polymarket", title: "C", favourite: 0.99, side: "NO", liquidity: 999 },
+    { venue: "kalshi", title: "D", favourite: 0.97, side: "NO", liquidity: 50 },
+  ]);
+  assert.deepEqual(picks.map((p) => p.title), ["D", "A"]);
+  const prompt = buildHubalPrompt(picks, 100);
+  assert.match(prompt, /Scan of 100 live markets/);
+  assert.match(prompt, /97\.0%/);
+});

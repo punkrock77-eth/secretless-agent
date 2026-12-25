@@ -199,7 +199,7 @@ pub fn build_request_body(model: &str, prompt: &str) -> Vec<u8> {
             { "role": "system", "content": "You are a helpful assistant acting through Secretless Agent. Keep answers concise." },
             { "role": "user", "content": prompt }
         ],
-        "max_tokens": 512
+        "max_tokens": 2048
     });
     serde_json::to_vec(&body).expect("static JSON shape serializes")
 }

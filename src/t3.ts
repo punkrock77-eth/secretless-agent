@@ -162,6 +162,12 @@ export async function grantAgent(cfg: Config, session: Session): Promise<void> {
   });
 }
 
+/** Top up the existing agent from the org's testnet credit balance. */
+export async function fundExistingAgent(cfg: Config, session: Session, credits = 300): Promise<void> {
+  if (!cfg.agentDid) throw new Error("AGENT_DID is not set (run npm run t3:setup)");
+  await session.client.fundAgent(cfg.agentDid, toBaseUnits(credits));
+}
+
 export interface SetupResult {
   tenantDid: string;
   contractName: string;
